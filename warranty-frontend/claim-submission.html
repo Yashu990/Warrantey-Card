@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Warranty Claim</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container fade-in">
+        <header>
+            <a href="claim-instructions.html"
+                style="text-decoration: none; color: var(--text-muted); display: block; margin-bottom: 16px; text-align: left;">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+            <h1>Submit Claim</h1>
+            <p class="subtitle">Provide details and proof of the issue.</p>
+        </header>
+
+        <main>
+            <form id="claimForm" onsubmit="handleClaimSubmit(event)">
+                <div class="card">
+                    <div class="section-title">
+                        <i class="fa-solid fa-video"></i> Upload Issue Video
+                    </div>
+                    <div class="file-upload" onclick="document.getElementById('videoFile').click()">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        <p style="font-weight: 500;">Tap to upload video</p>
+                        <p class="helper-text">Max size: 50MB. MP4, MOV supported.</p>
+                        <input type="file" id="videoFile" name="video" accept="video/*" class="hidden" required
+                            onchange="handleFileSelect(this)">
+                    </div>
+                    <div id="filePreview" class="hidden"
+                        style="margin-top: 12px; font-size: 14px; color: var(--success-color); display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-check-circle"></i> <span id="fileName">video.mp4</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">
+                        <i class="fa-solid fa-clipboard-list"></i> Claim Details
+                    </div>
+                    <div class="form-group">
+                        <label>Allot Number *</label>
+                        <input type="text" name="allotNumber" required placeholder="Enter your unique Allot Number">
+                    </div>
+                    <div class="form-group">
+                        <label>Issue Description *</label>
+                        <textarea name="description" required minlength="20"
+                            placeholder="Describe the problem you are facing..."></textarea>
+                        <p class="helper-text">Minimum 20 characters.</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span>Submit Warranty Claim</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+
+            <div id="successMessage" class="card fade-in hidden"
+                style="text-align: center; border-color: var(--success-color);">
+                <div style="font-size: 48px; color: var(--success-color); margin-bottom: 16px;">
+                    <i class="fa-solid fa-check-double"></i>
+                </div>
+                <h3>Claim Submitted!</h3>
+                <p style="color: var(--text-muted); margin-top: 8px;">We have received your warranty claim.</p>
+                <div
+                    style="background: #eff6ff; padding: 12px; border-radius: 8px; margin-top: 16px; color: #1e40af; font-size: 14px;">
+                    <i class="fa-brands fa-whatsapp"></i> You will receive status updates via WhatsApp.
+                </div>
+                <a href="index.html" class="btn btn-secondary" style="margin-top: 24px;">Back to Home</a>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warranty Enrolment</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container fade-in">
+        <header style="padding-bottom: 0;">
+            <a href="warranty-landing.html"
+                style="text-decoration: none; color: var(--text-muted); display: block; margin-bottom: 16px; text-align: left;">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+            <h1>Warranty Enrolment</h1>
+            <p class="subtitle">Please enter your product and personal details.</p>
+        </header>
+
+        <main>
+            <form id="enrolmentForm" novalidate onsubmit="handleEnrolmentSubmit(event)">
+                <div class="card">
+                    <div class="section-title">
+                        <i class="fa-solid fa-box-open"></i> Product Information
+                    </div>
+                    <div class="form-group">
+                        <label>Product Model *</label>
+                        <input type="text" name="model" required placeholder="e.g. Pro Charger X1">
+                    </div>
+                    <div class="form-group">
+                        <label>Serial Number *</label>
+                        <input type="text" name="serial" required placeholder="Found on the back of device">
+                    </div>
+                    <div class="form-group">
+                        <label>Purchase Date *</label>
+                        <input type="date" name="purchaseDate" required>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-title">
+                        <i class="fa-solid fa-user"></i> User Information
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" name="fullName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number *</label>
+                        <input type="tel" name="mobile" required pattern="[0-9]{10}"
+                            placeholder="10-digit mobile number">
+                        <div class="error-text">Please enter a valid 10-digit number.</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" required placeholder="john@example.com">
+                        <div class="error-text">Please enter a valid email address.</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address *</label>
+                        <textarea name="address" required placeholder="Delivery address"></textarea>
+                    </div>
+                </div>
+
+                <div class="checkbox-wrapper" style="margin-bottom: 24px;">
+                    <input type="checkbox" id="consent" required onchange="toggleSubmit(this)">
+                    <label for="consent" style="font-weight: 400; font-size: 14px;">
+                        I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn btn-primary" disabled>
+                    <span>Submit & Activate Warranty</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+
+            <div id="successMessage" class="card fade-in hidden"
+                style="text-align: center; border-color: var(--success-color);">
+                <div style="font-size: 48px; color: var(--success-color); margin-bottom: 16px;">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3>Enrolment Successful!</h3>
+                <p style="color: var(--text-muted); margin-top: 8px;">Your warranty has been activated.</p>
+                <div
+                    style="background: #f0fdf4; padding: 12px; border-radius: 8px; margin-top: 16px; color: #166534; font-size: 14px;">
+                    <i class="fa-brands fa-whatsapp"></i> Your Allot Number will be shared via WhatsApp shortly.
+                </div>
+                <a href="index.html" class="btn btn-secondary" style="margin-top: 24px;">Back to Home</a>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
