@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "name": "powercharge-warranty",
+  "builds": [
+    {
+      "src": "warranty-frontend/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/warranty-frontend/$1"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/warranty-frontend/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/warranty-frontend/admin-login.html"
+    },
+    {
+      "source": "/admin-dashboard",
+      "destination": "/warranty-frontend/admin-dashboard.html"
+    },
+    {
+      "source": "/enrol",
+      "destination": "/warranty-frontend/enrolment.html"
+    },
+    {
+      "source": "/claim",
+      "destination": "/warranty-frontend/claim-submission.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/warranty-frontend/$1"
+    }
+  ]
+}
