@@ -1,18 +1,4 @@
 {
-  "version": 2,
-  "name": "powercharge-warranty",
-  "builds": [
-    {
-      "src": "warranty-frontend/**",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/warranty-frontend/$1"
-    }
-  ],
   "rewrites": [
     {
       "source": "/",
