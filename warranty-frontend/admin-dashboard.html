@@ -177,6 +177,142 @@
             color: var(--primary-color);
         }
 
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-md);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: #f1f5f9;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--border-color);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .video-player {
+            width: 100%;
+            border-radius: var(--radius-md);
+            background: black;
+            margin-bottom: 24px;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-muted);
+            min-width: 150px;
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: var(--text-dark);
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .modal-actions {
+            padding: 24px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-approve {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-approve:hover {
+            background: #059669;
+        }
+
+        .btn-reject {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .btn-reject:hover {
+            background: #dc2626;
+        }
+
         @media (max-width: 768px) {
             .dashboard-grid {
                 grid-template-columns: 1fr;
@@ -295,7 +431,7 @@
                             <td>Jan 15, 2026</td>
                             <td><span class="status-badge status-approved">Approved</span></td>
                             <td>
-                                <button class="action-btn">View Details</button>
+                                <button class="action-btn" onclick="openModal('TKT-2026-8920')">View Details</button>
                             </td>
                         </tr>
                         <tr>
@@ -309,7 +445,7 @@
                             <td>Jan 14, 2026</td>
                             <td><span class="status-badge status-rejected">Rejected</span></td>
                             <td>
-                                <button class="action-btn">View Details</button>
+                                <button class="action-btn" onclick="openModal('TKT-2026-8919')">View Details</button>
                             </td>
                         </tr>
                         <tr>
@@ -323,7 +459,7 @@
                             <td>Jan 14, 2026</td>
                             <td><span class="status-badge status-approved">Approved</span></td>
                             <td>
-                                <button class="action-btn">View Details</button>
+                                <button class="action-btn" onclick="openModal('TKT-2026-8918')">View Details</button>
                             </td>
                         </tr>
                     </tbody>
@@ -336,11 +472,148 @@
         </main>
     </div>
 
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div>
+                    <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 4px;">Review Warranty Claim</h2>
+                    <p style="font-size: 14px; color: var(--text-muted);" id="modalTicketId">TKT-2026-8921</p>
+                </div>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Video Player -->
+                <div style="margin-bottom: 24px;">
+                    <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">
+                        <i class="fa-solid fa-video"></i> Submitted Video Evidence
+                    </h3>
+                    <video class="video-player" controls>
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">
+                        <i class="fa-solid fa-info-circle"></i> This is a sample video. In production, the actual
+                        user-uploaded video will be displayed here.
+                    </p>
+                </div>
+
+                <!-- Claim Details -->
+                <div>
+                    <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">
+                        <i class="fa-solid fa-clipboard-list"></i> Claim Details
+                    </h3>
+                    <div class="info-row">
+                        <div class="info-label">Customer Name:</div>
+                        <div class="info-value" id="modalCustomerName">Rahul Sharma</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Contact:</div>
+                        <div class="info-value" id="modalCustomerContact">+91 98765 43210</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Product:</div>
+                        <div class="info-value" id="modalProduct">Turbo GaN 65W</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Allot Number:</div>
+                        <div class="info-value" id="modalAllotNumber">PWR-2026-45782</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Issue Reported:</div>
+                        <div class="info-value" id="modalIssue">Not charging laptop</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Description:</div>
+                        <div class="info-value" id="modalDescription">The charger was working fine for 2 months, but
+                            suddenly stopped charging my laptop. The LED indicator does not light up when plugged in. I
+                            have tried different outlets and cables, but the issue persists.</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Date Submitted:</div>
+                        <div class="info-value" id="modalDate">January 15, 2026, 10:30 AM</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Status:</div>
+                        <div class="info-value">
+                            <span class="status-badge status-pending" id="modalStatus">Pending Review</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-reject" onclick="handleReject()">
+                    <i class="fa-solid fa-xmark"></i> Reject Claim
+                </button>
+                <button class="btn-approve" onclick="handleApprove()">
+                    <i class="fa-solid fa-check"></i> Approve Claim
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        function openModal(id) {
-            alert('Opening review modal for ' + id);
-            // In a real app, this would open a modal with video and approve/reject buttons
+        function openModal(ticketId) {
+            const modal = document.getElementById('reviewModal');
+            document.getElementById('modalTicketId').textContent = ticketId;
+
+            // In production, fetch actual claim data from backend
+            // For now, showing demo data
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
         }
+
+        function closeModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+
+            const modal = document.getElementById('reviewModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+
+            // Pause video when modal closes
+            const video = modal.querySelector('video');
+            if (video) video.pause();
+        }
+
+        function handleApprove() {
+            const ticketId = document.getElementById('modalTicketId').textContent;
+            if (confirm(`Are you sure you want to APPROVE claim ${ticketId}?\n\nThis will notify the customer via WhatsApp that their warranty claim has been approved.`)) {
+                // In production: Send API request to approve claim
+                alert(`✅ Claim ${ticketId} has been approved!\n\nCustomer will receive WhatsApp notification with next steps.`);
+                closeModal();
+
+                // Update the status in the table (demo)
+                location.reload();
+            }
+        }
+
+        function handleReject() {
+            const ticketId = document.getElementById('modalTicketId').textContent;
+            const reason = prompt(`Please provide a reason for rejecting claim ${ticketId}:`);
+
+            if (reason && reason.trim() !== '') {
+                // In production: Send API request to reject claim with reason
+                alert(`❌ Claim ${ticketId} has been rejected.\n\nReason: ${reason}\n\nCustomer will receive WhatsApp notification.`);
+                closeModal();
+
+                // Update the status in the table (demo)
+                location.reload();
+            } else if (reason !== null) {
+                alert('Please provide a reason for rejection.');
+            }
+        }
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
     </script>
 </body>
 
